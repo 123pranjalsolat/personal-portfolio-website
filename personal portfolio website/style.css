@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0f0f1b;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* Floating Background */
+.bg-blur::before,
+.bg-blur::after {
+  content: "";
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #00eaff, transparent);
+  filter: blur(150px);
+  animation: float 10s infinite alternate;
+  z-index: -1;
+}
+
+.bg-blur::after {
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle, #ff00c8, transparent);
+}
+
+@keyframes float {
+  from { transform: translateY(-50px); }
+  to { transform: translateY(50px); }
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 60px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+}
+
+.navbar a {
+  margin-left: 25px;
+  text-decoration: none;
+  color: white;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  color: #00eaff;
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 100vh;
+}
+
+.hero-text h1 {
+  font-size: 48px;
+}
+
+.hero-text span {
+  color: #00eaff;
+}
+
+.hero-text button {
+  margin-top: 25px;
+  padding: 12px 30px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(45deg,#00eaff,#ff00c8);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero-text button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #00eaff;
+}
+
+.hero-img img {
+  border-radius: 50%;
+  box-shadow: 0 0 40px #00eaff;
+}
+
+/* Sections */
+.section {
+  padding: 120px 80px;
+  text-align: center;
+}
+
+.skills-grid,
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.skill-card,
+.project-card {
+  padding: 25px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.07);
+  transition: 0.4s;
+}
+
+.skill-card:hover,
+.project-card:hover {
+  transform: translateY(-10px);
+  background: rgba(255,255,255,0.15);
+  box-shadow: 0 0 25px #00eaff;
+}
+
+/* Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: 1s;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+footer {
+  padding: 20px;
+  text-align: center;
+  background: rgba(255,255,255,0.05);
+}
